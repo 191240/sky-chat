@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MonitorEvent {
+  id        String   @id @default(cuid())
+  appId     String
+  type      String
+  sessionId String
+  traceId   String?
+  timestamp DateTime
+  payload   String
+  createdAt DateTime @default(now())
+
+  @@index([appId, type])
+  @@index([sessionId])
+  @@index([timestamp])
+}
+
+model ChatMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  traceId        String?
+  createdAt      DateTime @default(now())
+
+  @@index([conversationId])
+}
